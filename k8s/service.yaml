@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: eventsphere-backend
+spec:
+  selector:
+    app: eventsphere
+    tier: backend
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 5000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: eventsphere-frontend
+spec:
+  type: LoadBalancer
+  selector:
+    app: eventsphere
+    tier: frontend
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 3000
